@@ -218,15 +218,22 @@
       ? (api.settings.shop_name_km || api.t('appName'))
       : (api.settings.shop_name_en || api.t('appName'));
 
+    const bottomIds = ['pos', 'dashboard', 'products', 'customers'];
+    const bottomNavItems = bottomIds
+      .map((id) => navItems.find((n) => n.id === id))
+      .filter(Boolean);
+
     document.getElementById('app').innerHTML = `
       <div class="shell">
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
         <aside class="sidebar" id="sidebar">
           <div class="sidebar-brand">
             <div class="brand-icon" style="width:40px;height:40px;font-size:1.2rem;">🌱</div>
-            <div>
+            <div style="flex:1;min-width:0;">
               <h1>${api.esc(shopName)}</h1>
               <small>${api.esc(api.user.full_name)}</small>
             </div>
+            <button class="btn btn-sm mobile-close-btn" id="btn-close-menu" aria-label="Close menu">✕</button>
           </div>
           <nav class="nav-list">
             ${navItems.map((n) => `
@@ -241,22 +248,48 @@
         <div class="main-col">
           <header class="topbar">
             <div class="topbar-left">
-              <button class="btn btn-secondary btn-sm mobile-menu-btn" id="btn-menu">☰</button>
+              <button class="btn btn-secondary btn-sm mobile-menu-btn" id="btn-menu" aria-label="Open menu">☰</button>
               <h2 class="topbar-title">${activeItem ? `${activeItem.icon} ${api.esc(activeItem.label)}` : ''}</h2>
             </div>
             <div class="topbar-right">
-              <span class="pill-badge badge-neutral">${api.user.role === 'owner' ? `👑 ${api.t('owner')}` : `🧾 ${api.t('cashier')}`}</span>
-              <button class="lang-btn" id="btn-lang">${api.lang === 'km' ? '🇺🇸 English' : '🇰🇭 ខ្មែរ'}</button>
+              <span class="pill-badge badge-neutral role-pill">${api.user.role === 'owner' ? `👑 ${api.t('owner')}` : `🧾 ${api.t('cashier')}`}</span>
+              <button class="lang-btn" id="btn-lang">${api.lang === 'km' ? '🇺🇸 EN' : '🇰🇭 ខ្មែរ'}</button>
             </div>
           </header>
           <main class="content" id="page-content"></main>
         </div>
+
+        <nav class="mobile-bottom-nav" aria-label="Quick navigation">
+          ${bottomNavItems.map((n) => `
+            <button class="bottom-nav-btn ${n.id === currentTab ? 'active' : ''}" data-tab="${n.id}">
+              <span class="bottom-nav-icon">${n.icon}</span>
+              <span class="bottom-nav-label">${api.esc(n.label)}</span>
+            </button>
+          `).join('')}
+          <button class="bottom-nav-btn" id="btn-bottom-more">
+            <span class="bottom-nav-icon">☰</span>
+            <span class="bottom-nav-label">${api.lang === 'km' ? 'ផ្សេងទៀត' : 'More'}</span>
+          </button>
+        </nav>
       </div>
     `;
 
-    document.getElementById('btn-menu').addEventListener('click', () => {
-      document.getElementById('sidebar').classList.toggle('open');
-    });
+    const toggleDrawer = (open) => {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (open === undefined) {
+        sb.classList.toggle('open');
+        bd.classList.toggle('open');
+      } else {
+        sb.classList.toggle('open', open);
+        bd.classList.toggle('open', open);
+      }
+    };
+
+    document.getElementById('btn-menu').addEventListener('click', () => toggleDrawer());
+    document.getElementById('btn-close-menu').addEventListener('click', () => toggleDrawer(false));
+    document.getElementById('sidebar-backdrop').addEventListener('click', () => toggleDrawer(false));
+    document.getElementById('btn-bottom-more').addEventListener('click', () => toggleDrawer(true));
 
     document.querySelectorAll('[data-tab]').forEach((btn) =>
       btn.addEventListener('click', () => {

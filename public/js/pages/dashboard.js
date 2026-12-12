@@ -56,7 +56,7 @@ window.Pages.dashboard = async function renderDashboard(container) {
     <div class="grid-2" style="margin-bottom:16px;">
       <div class="card">
         <h3 class="card-title">${api.t('last7Days')}</h3>
-        <div style="display:flex;align-items:flex-end;gap:8px;padding-top:10px;">
+        <div style="display:flex;align-items:flex-end;gap:6px;padding-top:10px;overflow-x:auto;">
           ${chartBars}
         </div>
       </div>
