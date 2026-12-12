@@ -1,0 +1,25 @@
+{
+  "name": "agri-pos",
+  "version": "1.0.0",
+  "description": "Complete Bilingual (Khmer/English) Agricultural Medicine POS System for Cambodia",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/db/seed.js",
+    "backup": "node src/utils/backup.js",
+    "test": "node --test tests/pos.test.js"
+  },
+  "keywords": [
+    "pos",
+    "cambodia",
+    "agriculture",
+    "sqlite",
+    "express"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2"
+  }
+}
