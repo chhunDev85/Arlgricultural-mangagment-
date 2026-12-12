@@ -343,6 +343,7 @@ button, input, select, textarea {
 
 .grid-4 > *, .grid-2 > *, .form-grid > *, .pos-layout > * {
   min-width: 0;
+  max-width: 100%;
 }
 
 .stat-card {
@@ -462,6 +463,8 @@ th {
 .category-pills {
   display: flex;
   gap: 8px;
+  width: 0;
+  min-width: 100%;
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -616,18 +619,22 @@ th {
 
 .pay-methods {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin: 10px 0;
+  width: 100%;
 }
 
 .pay-btn {
   min-height: 50px;
+  min-width: 0;
   border-radius: 12px;
   border: 2px solid var(--border);
   background: var(--surface);
   font-weight: 700;
   cursor: pointer;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .pay-btn.active {
