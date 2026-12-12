@@ -138,7 +138,7 @@ window.Pages.pos = async function renderPos(container) {
           </div>
         </div>
 
-        <div class="cart-panel">
+        <div class="cart-panel" id="pos-cart-panel">
           <h3 class="card-title">
             <span>🛒 ${api.t('cart')} (${st.cart.reduce((s, i) => s + i.quantity, 0)})</span>
             ${st.cart.length > 0 ? `<button class="btn btn-sm btn-secondary" id="btn-clear-cart">Clear</button>` : ''}
@@ -248,9 +248,21 @@ window.Pages.pos = async function renderPos(container) {
           </button>
         </div>
       </div>
+      ${st.cart.length > 0 ? `
+        <button type="button" class="floating-cart-btn" id="btn-jump-cart">
+          🛒 ${st.cart.reduce((s, i) => s + i.quantity, 0)} • ${api.fmtUsd(total)}
+        </button>
+      ` : ''}
     `;
 
     // Bind events
+    const jumpCartBtn = document.getElementById('btn-jump-cart');
+    if (jumpCartBtn) {
+      jumpCartBtn.addEventListener('click', () => {
+        document.getElementById('pos-cart-panel')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
     const searchEl = document.getElementById('pos-search');
     searchEl.addEventListener('input', (e) => {
       st.search = e.target.value;

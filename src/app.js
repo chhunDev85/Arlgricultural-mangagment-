@@ -14,7 +14,11 @@ function createApp({ db, backupDir }) {
   const app = express();
 
   app.use(express.json({ limit: '5mb' }));
-  app.use(express.static(path.join(__dirname, '..', 'public')));
+  app.use(express.static(path.join(__dirname, '..', 'public'), {
+    setHeaders: (res) => {
+      res.setHeader('Cache-Control', 'no-cache');
+    },
+  }));
 
   app.get('/api/health', (req, res) => {
     res.json({ ok: true, time: new Date().toISOString() });
