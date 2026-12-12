@@ -504,6 +504,46 @@ window.Pages.pos = async function renderPos(container) {
         </div>
       `);
     });
+
+    requestAnimationFrame(fitThreeRows);
+  }
+
+  function fitThreeRows() {
+    const grid = document.getElementById('pos-product-grid');
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll('.pos-card'));
+    if (cards.length === 0) {
+      grid.style.maxHeight = 'none';
+      return;
+    }
+    grid.style.maxHeight = 'none';
+    const gridTop = grid.getBoundingClientRect().top;
+    const rowBottoms = [];
+    let currentTop = null;
+    for (const card of cards) {
+      const rect = card.getBoundingClientRect();
+      if (currentTop === null || Math.abs(rect.top - currentTop) > 8) {
+        currentTop = rect.top;
+        rowBottoms.push(rect.bottom - gridTop);
+      } else {
+        const idx = rowBottoms.length - 1;
+        rowBottoms[idx] = Math.max(rowBottoms[idx], rect.bottom - gridTop);
+      }
+    }
+    if (rowBottoms.length > 3) {
+      grid.style.maxHeight = `${Math.ceil(rowBottoms[2] + 4)}px`;
+    } else {
+      grid.style.maxHeight = 'none';
+    }
+  }
+
+  if (window.__posFitThreeRows) {
+    window.removeEventListener('resize', window.__posFitThreeRows);
+  }
+  window.__posFitThreeRows = fitThreeRows;
+  window.addEventListener('resize', fitThreeRows);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitThreeRows);
   }
 
   draw();
