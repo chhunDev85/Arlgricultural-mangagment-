@@ -1,7 +1,10 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const DEFAULT_BACKUP_DIR = path.join(__dirname, '..', '..', 'backups');
+const DEFAULT_BACKUP_DIR = process.env.BACKUP_DIR
+  || (process.env.DB_PATH
+    ? path.join(path.dirname(process.env.DB_PATH), 'backups')
+    : path.join(__dirname, '..', '..', 'backups'));
 
 /**
  * Create a timestamped SQLite backup in backups/ and prune backups older than keepCount.

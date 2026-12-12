@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: agri-pos-cambodia
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: SESSION_SECRET
+        generateValue: true
+      # On a paid Starter plan with a Persistent Disk mounted at /var/data,
+      # uncomment the disk section below and set DB_PATH=/var/data/agri_pos.db
+      # - key: DB_PATH
+      #   value: /var/data/agri_pos.db
+    # disk:
+    #   name: agri-pos-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
